@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calradia Plus — Bannerlord co-op server</title>
+<meta name="description" content="Calradia Plus: a Mount &amp; Blade II Bannerlord 1.5.7 co-op server. Race for Calradia, live standings, Hall of Fame, one-click install.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Fira+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0c09;--panel:#18130e;--panel2:#1f1811;--line:#3a2e20;--gold:#e8c27a;--gold2:#c9a24a;--text:#efe4d0;--muted:#a89a84;--teal:#3fd0b0;--red:#e0533f;--green:#5fd27a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Fira Sans Condensed",system-ui,sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(1200px 500px at 70% -10%,#3a2a14 0,transparent 60%),linear-gradient(#17110b,#0f0c09)}
+header .wrap{padding:64px 22px 56px}
+.kicker{letter-spacing:.32em;font-size:13px;color:var(--gold2);text-transform:uppercase}
+h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(40px,7vw,74px);margin:.15em 0 .1em;color:#f6dca6;text-shadow:0 2px 30px #000}
+.tag{font-size:19px;color:#d8c9ae;max-width:640px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:17px;border:1px solid var(--gold2)}
+.btn.primary{background:linear-gradient(#e8c27a,#b88a3a);color:#1a1209;border-color:#f2d59b}
+.btn.ghost{color:var(--gold);background:#0006}
+.ver{margin-top:14px;color:var(--muted);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:#0f0c09ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding:12px 22px;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}nav a:hover{color:var(--gold)}
+section{padding:54px 0;border-bottom:1px solid #221a12}
+h2{font-family:Cinzel,serif;font-size:30px;margin:0 0 6px;color:#f2d59b}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.race-row{display:grid;grid-template-columns:34px 1fr 90px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #2a2118}
+.race-row:last-child{border-bottom:0}
+.place{font-family:Cinzel,serif;font-size:22px;color:var(--gold2);text-align:center}
+.rname{font-weight:600;font-size:18px}.rruler{color:var(--muted);font-size:14px}
+.bar{height:8px;background:#2a2118;border-radius:4px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}
+.fiefs{text-align:right;font-size:22px;font-weight:600}.fiefs small{color:var(--muted);font-size:13px;font-weight:400}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.pill.end{background:#4a1c14;color:#ffb6a6}.pill.race{background:#2a2414;color:var(--gold)}.pill.won{background:#1d3a24;color:#a8f0b8}
+.status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;color:var(--muted)}
+.fame{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding:16px 0;border-bottom:1px solid #2a2118}
+.fame:last-child{border-bottom:0}.fame .crown{font-size:28px}
+.fame h3{margin:0;font-family:Cinzel,serif;color:#f6dca6;font-size:21px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px 16px 62px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--gold2);color:#1a1209;display:grid;place-items:center;font-weight:700}
+.rule h3{margin:0 0 6px;color:var(--gold);font-size:18px}.rule p{margin:0;color:#d8cbb4}
+.notes .rel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:14px}
+.notes h3{margin:0 0 4px;color:#f2d59b;font-size:19px}.notes .when{color:var(--muted);font-size:13px;margin-bottom:8px}
+.notes h4{margin:14px 0 4px;color:var(--gold);font-size:15px;letter-spacing:.03em}
+.notes ul{margin:0;padding-left:20px}.notes li{margin:3px 0;color:#d8cbb4}
+.empty{color:var(--muted);font-style:italic}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px}
+kbd{background:#2a2118;border:1px solid #4a3a26;border-bottom-width:2px;border-radius:4px;padding:1px 7px;font-family:inherit;color:var(--gold)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Mount &amp; Blade II Bannerlord · 1.5.7 co-op</div>
+  <h1>Calradia Plus</h1>
+  <p class="tag">A co-op server with its own season: grow your realm, race the other kingdoms to the fief cap, then fight for Calradia in the end game.</p>
+  <div class="cta">
+    <a class="btn primary" id="dl-installer" href="https://github.com/sbeltranmail7-beep/calradia-plus-updates/releases/latest/download/Install-CalradiaPlus.bat">⬇ One-click installer</a>
+    <a class="btn ghost" id="dl-zip" href="https://github.com/sbeltranmail7-beep/calradia-plus-updates/releases/latest/download/CalradiaPlus-FriendPack.zip">Friend pack (.zip)</a>
+  </div>
+  <div class="ver" id="ver">Checking the latest version…</div>
+</div></header>
+<nav><div class="wrap"><a href="#race">Race for Calradia</a><a href="#fame">Hall of Fame</a><a href="#join">How to join</a><a href="#rules">The rules</a><a href="#notes">Patch notes</a></div></nav>
+
+<section id="race"><div class="wrap">
+  <h2>Race for Calradia</h2>
+  <p class="sub" id="race-sub">Live standings of the player realms.</p>
+  <div class="card"><div class="status" id="race-status"></div><div id="race-rows"><div class="empty">Loading standings…</div></div></div>
+</div></section>
+
+<section id="fame"><div class="wrap">
+  <h2>Hall of Fame</h2>
+  <p class="sub">Every realm that won a season — for good.</p>
+  <div class="card" id="fame-rows"><div class="empty">Loading…</div></div>
+</div></section>
+
+<section id="join"><div class="wrap">
+  <h2>How to join</h2>
+  <p class="sub">Two minutes, start to finish.</p>
+  <ol class="steps">
+    <li><b>Have Bannerlord 1.5.7 and the Co-op mod.</b> Ask the host for the server details if you haven't played before.</li>
+    <li><b>Run the one-click installer</b> (button above). It finds your Bannerlord folder, downloads the newest Calradia Plus and unblocks the files. Close the game first.</li>
+    <li><b>Start Bannerlord and join the server.</b> The first time you reach the map, a short welcome window shows the essentials.</li>
+    <li><b>Updates are automatic.</b> When a new version comes out the game asks you — click <i>Update now</i> and restart when it says so.</li>
+  </ol>
+</div></section>
+
+<section id="rules"><div class="wrap">
+  <h2>The rules</h2>
+  <p class="sub">What makes this server different.</p>
+  <div class="grid">
+    <div class="card rule"><h3>The fief cap</h3><p>Every player realm can grow up to the fief cap. Reach it first, then raid, trade and prepare while the others catch up.</p></div>
+    <div class="card rule"><h3>The end game</h3><p>When the realms are full, the end game opens: no cap, and the first realm to hold 90% of all towns and castles wins the season.</p></div>
+    <div class="card rule"><h3>Fair fights</h3><p>Player realms can only be besieged while one of their players is online, and nobody can retreat from a battle against another player.</p></div>
+    <div class="card rule"><h3>Chests, shards &amp; the forge</h3><p>Mystery chests, mythic shards and the mythic forge reward group play. Mythic gear is rare — and a mark of a great season.</p></div>
+    <div class="card rule"><h3>Autopilot</h3><p>Away for a while? The AI plays your hero: merchant, warden, bandit hunter, steward and more. It never besieges.</p></div>
+    <div class="card rule"><h3>Handy keys</h3><p><kbd>U</kbd> panel · <kbd>Home</kbd> autopilot · <kbd>O</kbd> notices · <kbd>F7</kbd> HUD size · <kbd>F6</kbd> season · <kbd>F8</kbd> rewards</p></div>
+  </div>
+</div></section>
+
+<section id="notes"><div class="wrap notes">
+  <h2>Patch notes</h2>
+  <p class="sub">The newest updates first.</p>
+  <div id="notes-list"><div class="empty">Loading…</div></div>
+</div></section>
+
+<footer><div class="wrap">Calradia Plus is a fan-made mod for a private co-op server. Mount &amp; Blade II: Bannerlord is © TaleWorlds Entertainment. <span id="updated"></span></div></footer>
+
+<script>
+const REPO="sbeltranmail7-beep/calradia-plus-updates";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);if(isNaN(m))return"";if(m<2)return"just now";if(m<60)return m+" minutes ago";const h=Math.round(m/60);if(h<48)return h+" hours ago";return Math.round(h/24)+" days ago"};
+async function j(u){const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now());if(!r.ok)throw new Error(r.status);return r.json()}
+async function race(){
+  const rows=document.getElementById("race-rows"),st=document.getElementById("race-status");
+  try{
+    const d=await j("standings.json");
+    const realms=(d.realms||[]);
+    const target=Math.ceil((d.total||182)*(d.winShare||90)/100);
+    let pill=d.winner?`<span class="pill won">🏆 Season won by ${esc(d.winner)}</span>`:(d.endgame?`<span class="pill end">THE END GAME · first to ${target} of ${d.total} wins</span>`:`<span class="pill race">Race · fief cap ${d.cap}</span>`);
+    st.innerHTML=pill+(d.day?`<span>Day ${d.day}</span>`:"")+`<span>Updated ${esc(ago(d.updated))}</span>`;
+    if(!realms.length){rows.innerHTML='<div class="empty">No player realms yet.</div>';return}
+    const max=d.endgame?target:Math.max(d.cap||1,...realms.map(r=>r.fiefs));
+    rows.innerHTML=realms.map((r,i)=>`<div class="race-row"><div class="place">${i+1}</div><div><div class="rname">${esc(r.name)}</div><div class="rruler">ruler ${esc(r.ruler)}</div><div class="bar"><i style="width:${Math.min(100,100*r.fiefs/max)}%;background:${esc(r.color||"#c9a24a")}"></i></div></div><div class="fiefs">${r.fiefs}<small> / ${d.endgame?target:d.cap}</small></div></div>`).join("");
+  }catch(e){rows.innerHTML='<div class="empty">The standings appear here once the server has published them.</div>';st.innerHTML=""}
+}
+async function fame(){
+  const el=document.getElementById("fame-rows");
+  try{const f=await j("fame.json");
+    el.innerHTML=f.length?f.map(x=>`<div class="fame"><div class="crown">🏆</div><div><h3>${esc(x.realm)}</h3><div>Ruler <b>${esc(x.ruler)}</b>${x.members?` · ${esc(x.members)}`:""}</div><div class="rruler">${esc(x.date)} · held ${esc(x.fiefs)} in ${esc(x.length)}${x.how?` · ${esc(x.how)}`:""}</div></div></div>`).join(""):'<div class="empty">No champions yet — the first realm to win the race gets its name here.</div>';
+  }catch(e){el.innerHTML='<div class="empty">No champions yet — the first realm to win the race gets its name here.</div>'}
+}
+function md(body){
+  const out=[];let list=false;
+  for(let l of String(body||"").split(/\r?\n/)){
+    l=l.trim();if(!l||/^calradia plus v2\.0\./i.test(l))continue;
+    if(l.startsWith("## ")){if(list){out.push("</ul>");list=false}out.push("<h4>"+esc(l.slice(3))+"</h4>");continue}
+    if(l.startsWith("- ")||l.startsWith("* ")){if(!list){out.push("<ul>");list=true}out.push("<li>"+esc(l.slice(2))+"</li>");continue}
+    if(list){out.push("</ul>");list=false}out.push("<p>"+esc(l)+"</p>");
+  }
+  if(list)out.push("</ul>");return out.join("");
+}
+async function notes(){
+  const el=document.getElementById("notes-list"),ver=document.getElementById("ver");
+  try{const r=await j(`https://api.github.com/repos/${REPO}/releases?per_page=5`);
+    if(r.length){ver.textContent=`Latest version ${r[0].tag_name} · released ${ago(r[0].published_at)}`}
+    el.innerHTML=r.map(x=>`<div class="rel"><h3>${esc(x.tag_name)}</h3><div class="when">${esc(new Date(x.published_at).toLocaleString())}</div>${md(x.body)}</div>`).join("")||'<div class="empty">No releases yet.</div>';
+  }catch(e){el.innerHTML='<div class="empty">Patch notes could not be loaded right now.</div>';ver.textContent=""}
+}
+race();fame();notes();setInterval(race,120000);
+</script>
+</body>
+</html>
